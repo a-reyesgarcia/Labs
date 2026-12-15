@@ -1,0 +1,50 @@
+A design for a simulated rocket landing. 
+Simulation uses Euler's Method to predict next steps. 
+Lander starts at 3000 metres high, and hopes to land gently by use of a controller.
+Author: Andres Reyes Garcia, Date: 10/03/2026
+
+**** Main Script *****
+0. Clear workspace etc for new run
+
+1. Initialise the values.
+
+   1.1 Set the Model Parameters.
+
+   1.2 Initialise vectors to store the data to plot.
+
+2. Repeat for each time step while the lander is above the ground.
+
+   2.1 Store the data to plot later.
+       2.1.1 Calculate the current Target Velocity
+          2.1.1.1 use the PWL flight plan and find the value of velocity that corresponds with the height
+
+   2.2 Check that there is fuel left to be burnt
+
+       2.2.1 Get the thrust from the controller if there is fuel.
+
+   2.3 Run the simulator to predict what will happen over the next time step.
+
+      2.3.1 Calculate the acceleration.
+
+          2.3.1.1 Calculate the total mass.
+
+          2.3.1.2 Calculate the drag
+            2.3.1.2.1 Use -k*v*abs(v)
+
+          2.3.1.3 Calculate the force including the drag.
+
+          2.3.1.4 Use Newton's second law to calculate the acceleration.
+
+      2.3.2 Use Euler's method to find the position at the next step.
+
+      2.3.3 Use Euler's method to find the velocity at the next step.
+
+      2.3.4 Use Euler's method to find the fuel mass at the next step
+
+          2.3.4.1 Boundaries are placed on the fuel mass
+
+      2.3.5 Increase the time by dt.
+
+3. Plot the data.
+
+4. Check the criteria

@@ -1,0 +1,150 @@
+Tests on the models for a lander
+Author: Andres Reyes Garcia, Date: 10/03/2026
+
+Test 1a:
+Predicition
+    The lander will fall at constant velocity 
+    u = -300, a =-9.81, s = 3000
+    therefore the velocity at collision should be  385.8238m/s
+    and the time at which the collision occurs should be 8.746s
+Observation
+    The collision occurs at 8.8s and at a velocity of 385.347m/s
+Conclusion
+    The model is accurate and succesful, the values are within an acceptable margin of the true values and will likely only be off due to the size of timestep
+
+Test 1b: Thrust = weight of the rocket
+Predicition
+    The lander will fall with constant velocity as there is no acceleration
+Observation
+    The velocity is constant throughout the fall and the acceleration is 0, collision with the ground occurs at 10s
+Conclusion
+    Model behaves as predicted
+
+Test 1c: Thrust is greated than weight of the rocket
+Predicition
+    The lander will fall more slowly than before as it has a force opposing gravity
+Observation
+    Collision occurs at 18.1s when the thrust is 50000N
+Conclusion
+     Model behaves correctly as predicted
+
+Test 1d: Thrust is less than weight of the rocket
+Predicition
+    The lander will fall more slowly than before as it has a force opposing gravity but faster than the previous test
+Observation
+    Collision occurs at 9.1s when the thrust is 50000N
+Conclusion
+     Model behaves correctly as predicted
+
+
+
+Test 2a: Does the fuel burn at the appropriate rate
+Predicition
+    the thrust is set to 50,000 N and the burn rate is 0.001kg/Ns, and thus the burnrate of fuel is 50kg/s and the fuel should run out at 30 seconds
+Observation
+    The fuel mass reaches 0 at t = 30s
+Conclusion
+    The model behaves as predicted
+
+Test 2b: Does the fuel mass ever go negative
+Predicition
+    The mass should always be greater than or equal to 0
+Observation
+    The fuel mass never goes negative
+Conclusion
+    The model behaves correctly and as predicted
+
+
+Test 2c: Does the simulator behave correctly with negative thrust
+Predicition
+    the mass of fuel should still decrease linearly but may not reach 0
+Observation
+    The mass decreases linearly until the final time step at which point it once again decreases but at a different rate to fall 0
+Conclusion
+    The final time step needs to be checked so that the mass does not go to 0 at the end. The data from the intialised variable is still being stored when the plotting starts although it has not been calculated so I need to change when the counter occurs
+
+Test 2d: Using Energy Balance is the physics as expected when thrust = 50000
+Predicition
+    Energy should be conserved between maximum height and collision
+Observation   
+    Maximum height is 37206m, the fuel mass is 0 so the potential energy is  182.5MJ
+    Velocity at collision is 852.9608 m/s so the Kinetic energy is 182.3MJ
+Conclusion
+    The values are approximately equal and would likely be equal if more precision was used in the measurements so the energy is conserved
+
+
+
+Test 3a : Is the drag zero when expected
+Predicition
+    At maximum height the drag should be 0 as the velocity will be 0 and so the acceleration will be equal to g
+Observation
+    At maximum height the velocity was small (-0.6209) but not zero. At maximum height the direction of the velocity changes between the subsequent time steps (0.3602 to -0.6209). The acceleration is not exactly g (9.8101). 
+Conclusion
+    The drag is not zero at maximum height as the velocity is not but would if the time steps were smaller
+
+Test 3b: calculate the analytical Terminal Velocity and compare to the simulation
+Predicition
+    When the mass is empty the terminal velocity can be calculated by sqrt(3*m*g) which results in 121.3054m/s. The simulated value should be equal
+Observation
+    At collision the velocity of the lander is 121.2998
+Conclusion
+    this is approximately the terminal velocity and the terminal velocity would be reached if given more time so I believe this is accurate and the model behaves as expected. When given more time the terminal velocity is reached.
+    The final acceleration is-0.00091159 which is almoost zeo as the drag force is cancelling out the gravitational force
+    When the fuel runs out the thrust stops so the there is no loner a force accelerating the rocket upwards. At this instant the net force is only drag and gravity so there is a decrease in force of 50KN. 
+
+Test 4: Does the lander hover
+Predicition
+    The Lander should each a hover until it runs out of fuel and then fall to the ground
+Observation
+    The Lander hovers until it runs out of fuel and then falls to the ground
+Conclusion
+    Models behaves as expected
+
+Test 5a: Does the model pass design criteria
+Predicition
+    When testing with vTarget = -1 and gain = 1000 the model should fail both criteria one and 2 
+Observation
+    Landing velocity is:-118.9494 Criteria #1 failed
+    Landing Fuel Mass is:0 Criteria #2 failed
+    Max acceleration is:167.7614 Criteria #3 failed
+Conclusion
+    Model behaves as predicted
+
+Test 5b: Does the model pass design criteria
+Predicition
+    When testing with vTarget = -1 and gain = 122 the model should all criteria
+Observation
+    Landing velocity is:-0.99814 Criteria #1 passed
+    Landing Fuel Mass is:128.288 Criteria #2 passed
+    Max acceleration is:33.491 Criteria #3 passed
+Conclusion
+    Model behaves as predicted
+
+Test 5c: Robustness testing (Target Velocity = 0, Gain = 122, Inital Height = 3100)
+Predicition
+    When the intial height of the simulator is increased it should run out of fuel before landing and crash
+Observation
+    Landing velocity is:  -38.074 Criteria #1 failed
+    Landing Fuel Mass is:  0 Criteria #2 failed
+    Max acceleration is: 33.491 Criteria #3 passed
+    Fuel ran out and was constant at 0 before landing
+Conclusion
+    Model behaves as predicted
+
+Test 5d: Robustness testing (Target Velocity = 0, Gain = 122, Inital Height = 2900)
+Predicition
+    When the intial height of the simulator is decreased it should be unable to slow down in time and not reach the target velocity and will crash
+Observation
+    Landing velocity is:  -6.3362 Criteria #1 failed
+    Landing Fuel Mass is:  606.1244 Criteria #2 passed
+    Max acceleration is: 33.491 Criteria #3 passed
+    The lander is unable to slow down enough to land safely
+Conclusion
+    Model behaves as expected
+
+Tests 5c and 5d both demonstrate that the model in its current state is not robust as the constant target velocity only works for specific setups so we will need a variable target velocity
+
+Test
+Predicition
+Observation
+Conclusion

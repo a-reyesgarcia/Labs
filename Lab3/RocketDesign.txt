@@ -1,0 +1,47 @@
+Aim: Model a Saturn V rocket launch using Euler's Method
+Author: Andres Reyes Garcia, Date: 10/02/2026
+
+1. Initialise the values
+    1.1 Initialise any rocket constants needed for force formula	     
+    
+    1.2 Set the initial value of a, v and h (all zero)
+
+    1.3 Set the start and end value of t (0 to 300 seconds), and a step size (0.1)
+
+    1.4 Define a vector of time steps called T
+
+    1.5  Initialise vectors of zeros to store calculated values (vectors called A,V,H)
+
+2. Repeat for each time step:
+
+    2.1. Store the current values of a, v and h for plotting later.
+    
+    2.2. Calculate the current Thrust
+        
+        2.2.1 Compare the current time to the burn time
+        
+        2.2.2 Assign the thrust value
+
+    2.3. Calculate the current Drag
+    
+    2.4. Calculate the current Mass of fuel
+        
+        2.3.1 Calculate the Burn Rate
+        
+        2.3.2 Calculate the New Mass of the fuel
+    
+        2.3.3 Ensure that fuel mass is not less than 0
+
+    2.5. Calculate the acceleration.
+
+         2.5.1 Calculate the forces acting on the object. 
+
+    	 2.5.2 Use Newton's second law (F = ma) to find the acceleration. 
+
+    2.6. Use Euler's method to find the height at the next step.
+     	  h = h + dt * v 
+
+    2.7. Use Euler's method to find the velocity at the next step.
+          v = v + dt * a 
+
+3. Plot the data.

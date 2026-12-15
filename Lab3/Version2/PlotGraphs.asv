@@ -1,0 +1,16 @@
+function PlotGraphs(A,V,H,t)
+    hold on
+    figure
+    tiledlayout(3,1)
+    plot(A,t,'r')
+    xlabel('time(s)')
+    ylabel('height (m)')
+    nexttile
+    plot(V,t,'b')
+    xlabel('time(s)')
+    ylabel('Velocity (m)')
+    nexttile
+      plot(A,t,'r')
+    xlabel('time(s)')
+    ylabel('height (m)')
+    nexttile

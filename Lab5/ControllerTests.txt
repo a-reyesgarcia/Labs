@@ -1,0 +1,87 @@
+Tests on the controller for a lander at various target velocity intercepts
+Author: Andres Reyes Garcia, Date: 19/05/2026
+
+Test 6a: Gain = 1000, intercept = 0m/s
+Results
+    Landing velocity is:  -0.98147 Criteria #1 passed
+    Landing Fuel Mass is:  0 Criteria #2 failed
+    Max acceleration is: 22.4101 Criteria #3 passed
+    Between time 40 and 120 the lander is almost stationary and hovering at less than 30m of elevation and slowly approaches 0 but does not ultimately land until after all fuel has run out 
+
+Test 6b: Gain = 1000, intercept = -1m/s
+Results
+    Landing velocity is:  -1.1281 Criteria #1 passed
+    Landing Fuel Mass is:  501.0383 Criteria #2 passed
+    Max acceleration is: 22.3306 Criteria #3 passed
+    Landing occured at ~ 50 seconds as the lander is not attempting to hover stationary 
+Evaluation
+    This model is the only one that passed so will be used for the subsequent robustness tests
+
+
+Test 6c: Gain = 1000, intercept = -2m/s
+Results
+    Landing velocity is:  -2.2885 Criteria #1 failed
+    Landing Fuel Mass is:  564.5079 Criteria #2 passed
+    Max acceleration is: 22.2565 Criteria #3 passed
+    The landing occured at ~ 43 seconds but the lander was unable to reach the target velocity so landed too fast
+
+
+
+Test 6d: Robustness test (h = 2900m, v =-310)
+Prediction 
+    Model will continue to behave as expected and all criteria be passed
+Results
+    Landing velocity is:  -1.1314 Criteria #1 passed
+    Landing Fuel Mass is:  491.7619 Criteria #2 passed
+    Max acceleration is: 27.7873 Criteria #3 passed
+Evaluation
+    Model is more robust than previous and behaves as expected
+    
+
+Test 6e: Robustness test (h = 3100m, v =-290)
+Prediction 
+    Model will continue to behave as expected and all criteria be passed
+Results
+    Landing velocity is:  -1.1349 Criteria #1 passed
+    Landing Fuel Mass is:  511.3253 Criteria #2 passed
+    Max acceleration is: 20.9264 Criteria #3 passed
+Evaluation
+    Model is more robust than previous and behaves as expected
+
+
+Test 8a: Using a target velocity of -280m/s at 1500m as this was chosen to minimise fuel usage
+Prediction
+    This should pass all test criteria
+Results
+    Landing velocity is:  -1.8181 Criteria #1 passed
+    Landing Fuel Mass is:  822.2313 Criteria #2 passed
+    Max acceleration is: 33.4881 Criteria #3 passed
+Evaluation
+    Model behaves as predicted
+
+Test 8b:Using the target velocity above and height = 3100m, initial velocity = 290
+Prediction
+    This should pass all test criteria
+Results
+    Landing velocity is:  -1.8651 Criteria #1 passed
+    Landing Fuel Mass is:  836.9992 Criteria #2 passed
+    Max acceleration is: 33.3978 Criteria #3 passed
+Evaluation
+    Model behaves as predicted and is more robust
+
+Test 8c:Using the target velocity above and height = 2900m, initial velocity = 310
+Prediction
+    This should pass all test criteria
+Results
+    Landing velocity is:  -1.7719 Criteria #1 passed
+    Landing Fuel Mass is:  807.5744 Criteria #2 passed
+    Max acceleration is: 33.5966 Criteria #3 passed
+Evaluation
+    Model behaves as predicted and is more robust
+
+
+
+
+
+
+

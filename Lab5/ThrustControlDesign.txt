@@ -1,0 +1,6 @@
+A design for a controlling the thrust for simulated rocket landing.  
+Author: Andres Reyes Garcia, Date: 10/03/2026
+
+1. Calculate the thrust
+
+    1.1 Use the equation gain*(Target velocity - current velocity) + weight =Thrust
